@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using Capa_Vista_Seguridad;
 using Capa_Controlador_Seguridad;
+using Capa_Vista_Reporteador;
 using System.Drawing.Imaging;
 
 
@@ -61,7 +62,7 @@ namespace Capa_Vista_Logista
                 { MenuOpciones.Archivo, archivoToolStripMenuItem },
                 { MenuOpciones.Catalogos, catálogosToolStripMenuItem },
                 { MenuOpciones.Procesos, procesosToolStripMenuItem },
-                { MenuOpciones.Reportes, herramientasToolStripMenuItem },
+                { MenuOpciones.Reportes, reportesToolStripMenuItem },
                 { MenuOpciones.Ayudas, asignacionesToolStripMenuItem },
                 { MenuOpciones.Seguridad, seguridadToolStripMenuItem }
             };
@@ -167,6 +168,20 @@ namespace Capa_Vista_Logista
             Frm_LOGIN login = new Frm_LOGIN();
             login.ShowDialog();
             this.Close();
+        }
+
+       
+
+        private void seguridadToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Frm_Seguridad seguridad = new Frm_Seguridad();
+            seguridad.Show();
+        }
+
+        private void reportesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Frm_Reportes reporte = new Frm_Reportes();
+            reporte.Show();
         }
     }
 }
