@@ -11,6 +11,7 @@ using Capa_Vista_Seguridad;
 using Capa_Controlador_Seguridad;
 using Capa_Vista_Reporteador;
 using System.Drawing.Imaging;
+using Capa_Vista_Mantenimiento;
 
 
 namespace Capa_Vista_Logista
@@ -91,7 +92,7 @@ namespace Capa_Vista_Logista
             // CATÁLOGOS: 700-709
             Dictionary<int, ToolStripMenuItem> mapaCatalogos = new Dictionary<int, ToolStripMenuItem>
             {
-                //{708, cuentasPorPagarToolStripMenuItem}
+                {800, mantenimientoToolStripMenuItem}
                 
             };
 
@@ -103,7 +104,7 @@ namespace Capa_Vista_Logista
             };
             Dictionary<int, ToolStripMenuItem> mapaReportes = new Dictionary<int, ToolStripMenuItem>
             {
-                //{733, balanceDeAntiguedadToolStripMenuItem },
+                {801, reportesToolStripMenuItem },
 
             };
 
@@ -119,7 +120,7 @@ namespace Capa_Vista_Logista
                 int idModulo = Convert.ToInt32(row["iFk_id_modulo"]);
                 int idAplicacion = Convert.ToInt32(row["iFk_id_aplicacion"]);
 
-                if (idModulo == 44 && idAplicacion >= 700 && idAplicacion <= 734)
+                if (idModulo == 5 && idAplicacion >= 700 && idAplicacion <= 900)
                 {
                     if (mapaCatalogos.ContainsKey(idAplicacion))
                         mapaCatalogos[idAplicacion].Enabled = true;
@@ -141,7 +142,7 @@ namespace Capa_Vista_Logista
                 int idModulo = Convert.ToInt32(row["iFk_id_modulo"]);
                 int idAplicacion = Convert.ToInt32(row["iFk_id_aplicacion"]);
 
-                if (idModulo == 44 && idAplicacion >= 700 && idAplicacion <= 734)
+                if (idModulo == 5 && idAplicacion >= 700 && idAplicacion <= 900)
                 {
                     if (mapaCatalogos.ContainsKey(idAplicacion))
                         mapaCatalogos[idAplicacion].Enabled = true;
@@ -159,7 +160,7 @@ namespace Capa_Vista_Logista
 
             menuItems[MenuOpciones.Catalogos].Enabled = mapaCatalogos.Values.Any(m => m.Enabled);
             menuItems[MenuOpciones.Procesos].Enabled = mapaProcesos.Values.Any(m => m.Enabled);
-            menuItems[MenuOpciones.Reportes].Enabled = mapaProcesos.Values.Any(m => m.Enabled);
+            menuItems[MenuOpciones.Reportes].Enabled = mapaReportes.Values.Any(m => m.Enabled);
         }
 
         private void cerrarSesiónToolStripMenuItem_Click(object sender, EventArgs e)
@@ -181,6 +182,13 @@ namespace Capa_Vista_Logista
         private void reportesToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Frm_Reportes reporte = new Frm_Reportes();
+            reporte.Show();
+        }
+
+
+        private void mantenimientoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Frm_mantenimiento reporte = new Frm_mantenimiento();
             reporte.Show();
         }
     }

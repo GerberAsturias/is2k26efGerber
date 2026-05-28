@@ -43,8 +43,8 @@ namespace Capa_Vista_Mantenimiento
 
 
 
-            int id_aplicacion = 1005;
-            int id_modulo = 2;
+            int id_aplicacion = 706;
+            int id_modulo = 5;
 
             navegador1.IPkId_Aplicacion = id_aplicacion;
             navegador1.IPkId_Modulo = id_modulo;
